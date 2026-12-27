@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فعل مضارع عربی هشتم</title>
+<meta name="claude:search" content="Interactive Persian lesson site on the Arabic present tense (فعل مضارع) for eighth grade. Pick a pronoun and a verb to see the conjugation built live, read the rules, play a pronoun matching game, open 36 practice questions with answers, and take a 20-question test marked out of 20. Dark cinematic look with a rotating ring of verb cards in aqua, coral and yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&family=Vazirmatn:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--panel:#181622;--edge:#322e44;--ink:#f7f4ff;--soft:#b9b3cc;
+--g0:#4be3d4;--g1:#ff7a66;--g2:#ffcf5c;--ok:#6cf0b0;--okbg:#12352a;--hot:#ff9a8a;--nobg:#42191a;
+--ar:"Noto Kufi Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(34px,5.6vw,68px);font-weight:900;line-height:1.35;text-wrap:balance}
+h3{font-size:24px;font-weight:900;line-height:1.6}
+.ar{font-family:var(--ar);font-weight:700;line-height:1.9}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{color:var(--soft);max-width:62ch;margin-top:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation;transition:transform .16s ease-out}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+i{font-style:normal}
+
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:#f7f4ff;color:#0b0a12;border-radius:99px;overflow:hidden}
+nav .in{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:10px}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px}
+nav a:hover{color:#b32612}
+nav a:focus-visible{outline-color:#b32612;outline-offset:-4px}
+.prog{position:absolute;inset:auto 0 0;height:4px;background:#ff5a43;transform-origin:100% 50%;transform:scaleX(0)}
+
+.hero{position:relative;overflow:hidden;text-align:center;padding:84px 0 34px;min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;pointer-events:none;will-change:transform}
+.glow.a{right:-55vmax;top:-60vmax;background:radial-gradient(closest-side,#c23a2a99,#c23a2a33 50%,#c23a2a00)}
+.glow.b{left:-60vmax;top:-25vmax;background:radial-gradient(closest-side,#0f8c8299,#0f8c8230 50%,#0f8c8200)}
+.hero>div:not(.glow){position:relative}
+.topic{font-weight:700;font-size:18px;color:var(--g2)}
+h1{font-size:clamp(58px,11.6vw,176px);font-weight:900;line-height:1.22;padding-inline:12px}
+.who{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(20px,4vw,56px);font-weight:900;font-size:clamp(25px,3.3vw,46px);line-height:1.5}
+.who small{font-size:.55em;font-weight:500;color:var(--soft);margin-inline-end:.4em}
+.who .c{color:var(--g1)}.who .t{color:var(--g0)}
+
+.ring{--R:clamp(128px,29vw,430px);height:clamp(272px,30vw,350px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ring button{position:absolute;left:50%;top:14px;width:clamp(236px,29vw,380px);height:clamp(230px,24vw,286px);margin-left:calc(clamp(236px,29vw,380px)/-2);
+border-radius:34px;background:linear-gradient(160deg,#2b2740,#171522 65%);border:2px solid var(--edge);color:var(--ink);
+display:flex;flex-direction:column;justify-content:center;align-items:center;will-change:transform;
+transform:translate3d(calc(var(--x)*var(--R)),calc(var(--d)*-22px),0) scale(calc(1 - var(--d)*.2)) rotate(calc(var(--x)*3deg));
+transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.ring button::after{content:"";position:absolute;inset:-2px;border-radius:34px;background:#0b0a12;opacity:calc(var(--d)*.6);transition:opacity .6s;pointer-events:none}
+.ring button[aria-pressed=true]{border-color:var(--g)}
+.ring small{font:700 24px/1.7 var(--ar);color:var(--g)}
+.ring b{font:700 clamp(50px,6vw,82px)/1.75 var(--ar);white-space:nowrap}
+.ring i,td i{color:var(--g)}
+.ring span{font-size:21px;font-weight:700}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px;padding-inline:16px}
+.ctl>button{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.ctl svg{width:22px;height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:26px}
+.ctl .chips{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px}
+.chips button{flex:none;background:var(--panel);border:2px solid var(--edge);border-radius:99px;padding:2px 18px;font:700 18px/1.9 var(--ar)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.mq{background:#ff5a43;color:#170503;overflow:hidden;direction:ltr;transform:rotate(-1.4deg) scale(1.03);position:relative;z-index:2}
+.mq div{display:flex;width:max-content;font:700 clamp(26px,3.4vw,44px)/2 var(--ar);will-change:transform}
+.mq span{padding-inline:26px}
+
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.bento>div{border-radius:36px;padding:clamp(22px,3vw,44px);background:var(--panel)}
+.b1{grid-column:span 7}.b2{grid-column:span 5}.b3{grid-column:1/-1}
+.bento h2{font-size:clamp(30px,4vw,52px)}
+.bento .b1{background:var(--g0);color:#04211e}.b1 .lead{color:#04211e;font-size:20px;font-weight:500}
+.bento .b2{display:flex;flex-direction:column;justify-content:space-between}
+.b2 p{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--edge);font-weight:700}
+.b2 p:first-child{border:0}
+.b2 .ar{font-size:clamp(28px,3vw,40px)}
+.pic{display:block;width:100%;height:auto;margin-top:18px}
+.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.letters div{border-radius:28px;text-align:center;padding:4px 4px 18px;font-weight:700;color:#170d05;line-height:1.6}
+.letters b{display:block;font:700 clamp(54px,9vw,128px)/1.6 var(--ar)}
+
+table{width:100%;border-collapse:separate;border-spacing:0 10px}
+th{text-align:start;font-size:15px;color:var(--soft);padding:0 22px;font-weight:500}
+td{background:var(--panel);padding:8px 22px;font-weight:700}
+td:first-child{border-radius:0 24px 24px 0;color:var(--g)}
+td:last-child{border-radius:24px 0 0 24px}
+td.ar{font-size:clamp(25px,2.6vw,34px)}
+td.sg{color:var(--g);white-space:nowrap}
+.note{margin-top:16px;background:var(--g2);color:#241900;border-radius:28px;padding:18px 28px;font-weight:700;font-size:18px}
+
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.groups>div{border-radius:36px;padding:28px;color:#120c08}
+.groups>div:nth-child(1){background:var(--g0)}.groups>div:nth-child(2){background:var(--g1)}.groups>div:nth-child(3){background:var(--g2)}
+.groups .ar{font-size:clamp(38px,5vw,66px);display:flex;gap:24px}
+.groups p{font-weight:500}
+
+.tips ul{list-style:none;padding:0;margin:30px 0 0}
+.tips li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;border-top:2px solid var(--edge);padding:8px 0;font-size:19px;font-weight:500}
+.tips li>.ar{font-size:clamp(28px,4.6vw,58px);white-space:nowrap}
+.tips li:nth-child(1)>.ar,.tips li:nth-child(7)>.ar{color:var(--ink)}
+.tips li:nth-child(4)>.ar,.tips li:nth-child(5)>.ar{color:var(--g0)}
+.tips li:nth-child(6)>.ar{color:var(--g1)}
+.tips li:nth-child(2)>.ar,.tips li:nth-child(3)>.ar{color:var(--g2)}
+
+.game{display:grid;gap:14px;margin-top:28px}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.row button{border-radius:28px;border:2px solid var(--edge);background:var(--panel);font:700 clamp(19px,2.2vw,29px)/2 var(--ar);padding:20px 2px}
+.row.p button{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.row button.on{background:var(--g2);border-color:var(--g2);color:#241900}
+.row button.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);cursor:default}
+.row button.bad{background:var(--nobg);border-color:var(--hot);color:var(--hot)}
+.under{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.btn{background:var(--g0);color:#04211e;border-radius:99px;font-weight:900;padding:10px 30px}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)}
+.btn:disabled{opacity:.35;cursor:default}
+
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px;align-items:start}
+.sets>div{background:var(--panel);border-radius:36px;padding:clamp(20px,2.6vw,36px)}
+.sets h3{color:var(--g2)}
+.how{color:var(--soft);font-size:15px;margin-bottom:8px}
+details{border-top:2px solid var(--edge)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;min-height:54px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"جواب";flex:none;font-size:14px;font-weight:700;color:var(--g0)}
+details[open] summary::after{content:"بستن"}
+summary .ar,.ans .ar{font-size:20px}
+.ans{background:var(--okbg);color:var(--ok);border-radius:18px;padding:8px 18px;margin-bottom:14px;font-weight:700}
+
+.exam{background:var(--g1);color:#1c0704}
+.exam .lead{color:#1c0704;font-weight:500}
+.card{background:var(--bg);color:var(--ink);border-radius:40px;padding:clamp(20px,4vw,56px);margin-top:28px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-block:10px 26px}
+.dots i{height:10px;border-radius:9px;background:#322e44}
+.dots .r{background:var(--ok)}.dots .f{background:#ff5a43}.dots .c{background:var(--ink)}
+.q{font-size:clamp(22px,3vw,36px);font-weight:900;line-height:1.8}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:24px}
+.opts button{border:2px solid var(--edge);background:var(--panel);border-radius:24px;padding:14px 24px;text-align:start;font-weight:700;color:var(--ink)}
+.opts .ar{font-size:22px}
+.opts button:disabled{cursor:default}
+.opts button.r{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opts button.f{background:var(--nobg);border-color:var(--hot);color:var(--hot)}
+.fb{min-height:62px;font-weight:500}
+.score{font-size:clamp(110px,20vw,260px);font-weight:900;line-height:1.2;color:var(--g2)}
+.rev{border-top:2px solid var(--edge);padding:12px 0}.rev b{color:var(--ok)}
+footer{text-align:center;padding:clamp(50px,8vw,110px) 16px;font-size:20px;color:var(--soft)}
+footer b{display:block;color:var(--ink);font-size:clamp(40px,8vw,120px);font-weight:900;line-height:1.35}
+
+@media(hover:hover){.row button:not(.done):hover,.chips button:hover,.opts button:not(:disabled):hover{transform:translate3d(0,-4px,0);border-color:var(--g0)}}
+@media(max-width:860px){.b1,.b2{grid-column:1/-1}.sets,.groups{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+body{font-size:16px}
+h1{font-size:clamp(58px,19.5vw,110px);line-height:1.12}
+.hero{padding-top:78px}
+.bento>div,.sets>div,.groups>div,.card{border-radius:26px}
+.letters{gap:8px}.letters div{border-radius:18px;font-size:14px}
+.opts{grid-template-columns:minmax(0,1fr)}
+.tips li{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:16px;font-size:17px}.tips li>.ar{font-size:36px}
+td,th{padding-inline:9px;font-size:14px}td.ar{font-size:19px}
+td:first-child{border-radius:0 16px 16px 0}td:last-child{border-radius:16px 0 0 16px}
+.row,.game{gap:9px}.row button{border-radius:20px;padding-block:12px}.dots{gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+.glow.a{animation:ga 14s ease-in-out infinite alternate}.glow.b{animation:gb 17s ease-in-out infinite alternate}
+@keyframes ga{to{transform:translate3d(-16vmax,14vmax,0)}}@keyframes gb{to{transform:translate3d(20vmax,-8vmax,0)}}
+.mq div{animation:mq 40s linear infinite}@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.off .glow,.mq.off div{animation-play-state:paused}
+@supports(animation-timeline:view()){
+.letters div,.groups>div,.tips li>.ar,.bento>.b1,.bento>.b2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes rise{from{transform:translate3d(0,70px,0) scale(.94)}}
+.prog{animation:prog linear both;animation-timeline:scroll(root)}@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring button,button{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="بخش‌های سایت"><div class="in">
+<a href="#dars">درس</a><a href="#sarf">جدول صرف</a><a href="#nokte">نکته‌های امتحانی</a><a href="#bazi">بازی</a><a href="#nemone">نمونه سؤال</a><a href="#azmoon">آزمون</a>
+</div><div class="prog" aria-hidden="true"></div></nav>
+
+<header class="hero" id="top">
+<div class="glow a"></div><div class="glow b"></div>
+<div>
+<p class="topic">درس عربی پایهٔ هشتم، فعل مضارع</p>
+<h1>رونیکا حاجی‌زاده</h1>
+<div class="who"><span class="c"><small>کلاس</small><bdi dir="ltr">۸/۲</bdi></span><span class="t"><small>دبیر</small>سرکار خانم وفاپور</span></div>
+</div>
+<div class="ring" id="ring" role="group" aria-label="شش صیغهٔ فعل"></div>
+<div class="ctl"><button id="prev" aria-label="ضمیر قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="chips" id="vch" role="group" aria-label="انتخاب فعل" lang="ar"></div><button id="next" aria-label="ضمیر بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+</header>
+<div class="mq" id="mq" aria-hidden="true"><div></div></div>
+
+<main>
+<section class="band" id="dars"><div class="in bento">
+<div class="b1"><h2>فعل مضارع چیست؟</h2><p class="lead">فعلی است که انجام کاری را در زمان حال یا آینده نشان می‌دهد.</p>
+<svg class="pic" viewBox="0 0 600 130" role="img" aria-label="خط زمان: گذشته ماضی است، حال و آینده مضارع"><path d="M590 50H395" stroke="#04211e" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M340 50H40" stroke="#04211e" stroke-width="16" stroke-linecap="round"/><path d="M54 22L20 50l34 28" fill="none" stroke="#04211e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="50" r="26" fill="#ff5a43" stroke="#04211e" stroke-width="8"/><g fill="#04211e" font-family="Vazirmatn,Tahoma" font-weight="900" font-size="25" text-anchor="middle"><text x="495" y="118">گذشته: ماضی</text><text x="340" y="118">حال</text><text x="130" y="118">آینده</text></g></svg></div>
+<div class="b2"><p><span class="ar" lang="ar">يَكْتُبُ</span><span>می‌نویسد</span></p><p><span class="ar" lang="ar">يَذْهَبُ</span><span>می‌رود</span></p><p><span class="ar" lang="ar">يَدْرُسُ</span><span>درس می‌خواند</span></p></div>
+<div class="b3"><h2>چهار حرفِ شروع</h2><p class="lead">فعل مضارع با یکی از این چهار حرف شروع می‌شود. به آن‌ها «حروف مضارعه» می‌گویند و برای حفظ کردنشان کافی است بگویی <span class="ar" lang="ar">أَنَيْتُ</span>.</p>
+<div class="letters"><div style="background:var(--g2)"><b lang="ar">أ</b>من</div><div style="background:var(--g2)"><b lang="ar">ن</b>ما</div><div style="background:var(--g0)"><b lang="ar">ي</b>او (مذکر)</div><div style="background:linear-gradient(100deg,var(--g0) 50%,var(--g1) 50%)"><b lang="ar">ت</b>تو، او (مؤنث)</div></div></div>
+</div></section>
+
+<section class="band table" id="sarf"><div class="in">
+<h2>شش صیغهٔ این درس</h2>
+<p class="lead">روی هر فعل بزن تا جدولش ساخته شود. بخش رنگی همان نشانهٔ صیغه است و باید حفظ شود.</p>
+<div class="chips" id="chips" role="group" aria-label="انتخاب فعل" lang="ar"></div>
+<table><thead><tr><th>ضمیر</th><th>نشانه</th><th>فعل مضارع</th><th>معنی</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">فعلِ <span class="ar" lang="ar">هِيَ</span> و <span class="ar" lang="ar">أَنْتَ</span> یک شکل دارد. برای تشخیص، همیشه به ضمیر جمله نگاه کن.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>ضمیرها سه دسته‌اند</h2>
+<div class="groups">
+<div><h3>غایب</h3><div class="ar" lang="ar"><span>هُوَ</span><span>هِيَ</span></div><p>دربارهٔ کسی حرف می‌زنیم که حضور ندارد: او (مذکر) و او (مؤنث).</p></div>
+<div><h3>مخاطب</h3><div class="ar" lang="ar"><span>أَنْتَ</span><span>أَنْتِ</span></div><p>با خودِ آن شخص حرف می‌زنیم: تو (پسر) و تو (دختر).</p></div>
+<div><h3>متکلم</h3><div class="ar" lang="ar"><span>أَنَا</span><span>نَحْنُ</span></div><p>دربارهٔ خودمان حرف می‌زنیم: من و ما.</p></div>
+</div>
+</div></section>
+
+<section class="band tips" id="nokte"><div class="in">
+<h2>نکته‌های مهم امتحانی</h2>
+<ul>
+<li><span class="ar" lang="ar">أ ن ي ت</span><span>فعل مضارع با یکی از این حروف شروع می‌شود.</span></li>
+<li><span class="ar" lang="ar">أَنَا ← أَ</span><span>مثل أَكْتُبُ، یعنی می‌نویسم.</span></li>
+<li><span class="ar" lang="ar">نَحْنُ ← نَ</span><span>مثل نَكْتُبُ، یعنی می‌نویسیم.</span></li>
+<li><span class="ar" lang="ar">هُوَ ← يَ</span><span>مثل يَكْتُبُ، یعنی می‌نویسد.</span></li>
+<li><span class="ar" lang="ar">هِيَ ← تَ</span><span>مثل تَكْتُبُ. فعلِ أَنْتَ هم با تَ شروع می‌شود.</span></li>
+<li><span class="ar" lang="ar">أَنْتِ ← ينَ</span><span>در آخر فعل «ينَ» می‌آید، مثل تَكْتُبِينَ.</span></li>
+<li><span class="ar" lang="ar">هِيَ ، أَنْتَ</span><span>فعلشان یکسان است ولی معنی فرق دارد: هِيَ تَكْتُبُ یعنی «او می‌نویسد» و أَنْتَ تَكْتُبُ یعنی «تو می‌نویسی».</span></li>
+</ul>
+</div></section>
+
+<section class="band" id="bazi"><div class="in">
+<h2>هر ضمیر را به فعلش برسان</h2>
+<p class="lead">اول روی یک ضمیر بزن، بعد روی فعلی که به آن می‌خورد.</p>
+<div class="game" lang="ar"><div class="row p" id="gp"></div><div class="row" id="gv"></div></div>
+<div class="under"><p id="gm" role="status"></p><button class="btn" id="gn">فعل بعدی</button></div>
+</div></section>
+
+<section class="band" id="nemone" style="padding-top:0"><div class="in">
+<h2>۳۶ نمونه سؤال با جواب</h2>
+<div class="under" style="margin-top:4px"><p class="lead" style="margin:0">اول خودت جواب بده، بعد روی سؤال بزن تا جواب را ببینی.</p><button class="btn alt" id="all">نمایش همهٔ جواب‌ها</button></div>
+<div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band exam" id="azmoon"><div class="in">
+<h2>آزمون ۲۰ سؤالی</h2>
+<p class="lead">هر سؤال یک نمره دارد و بعد از هر جواب، دلیلش را می‌بینی.</p>
+<div class="card" id="card"></div>
+</div></section>
+</main>
+
+<footer><b>رونیکا حاجی‌زاده</b>کلاس <bdi dir="ltr">۸/۲</bdi>، دبیر: سرکار خانم وفاپور</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+// متن عربی اعراب‌دار را با قلم عربی نشان می‌دهد
+const AR=/[\u0621-\u064A][\u0621-\u0652\u0640]*[\u064B-\u0652][\u0621-\u0652\u0640]*(?:[ .…؟!،]+[\u0621-\u064A][\u0621-\u0652\u0640]*[\u064B-\u0652][\u0621-\u0652\u0640]*)*/g;
+const ar=s=>s.replace(AR,m=>`<bdi class="ar" lang="ar">${m}</bdi>`);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// [ماضی، بدنهٔ مضارع، ریشه، بن فارسی، معنی ماضی]
+const V=[['كَتَبَ','كْتُب','ك ت ب','می‌نویس','نوشت'],['ذَهَبَ','ذْهَب','ذ ه ب','می‌رو','رفت'],['دَرَسَ','دْرُس','د ر س','درس می‌خوان','درس خواند'],['جَلَسَ','جْلِس','ج ل س','می‌نشین','نشست'],['فَتَحَ','فْتَح','ف ت ح','باز می‌کن','باز کرد'],['شَرِبَ','شْرَب','ش ر ب','می‌نوش','نوشید'],['لَعِبَ','لْعَب','ل ع ب','بازی می‌کن','بازی کرد'],['رَجَعَ','رْجِع','ر ج ع','برمی‌گرد','برگشت']];
+// [ضمیر، معنی، حرف مضارعه، پایان، شناسهٔ فارسی، فاعل فارسی]
+const P=[['هُوَ','او (مذکر)','يَ','ُ','د','او'],['هِيَ','او (مؤنث)','تَ','ُ','د','او'],['أَنْتَ','تو (پسر)','تَ','ُ','ی','تو'],['أَنْتِ','تو (دختر)','تَ','ِينَ','ی','تو'],['أَنَا','من','أَ','ُ','م','من'],['نَحْنُ','ما','نَ','ُ','یم','ما']];
+const form=(v,p)=>p[2]+v[1]+p[3];
+const paint=(v,p)=>`<i>${p[2]}</i>${v[1]}${p[3].length>1?`${p[3][0]}<i>${p[3].slice(1)}</i>`:p[3]}`;
+
+/* حلقهٔ فعل‌ها: فقط transform و opacity عوض می‌شود تا روان بماند */
+const G=i=>`--g:var(--g${i>>1})`;
+let vi=0,pi=0;
+const chipsHtml=V.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');
+$('vch').innerHTML=$('chips').innerHTML=chipsHtml;
+$('ring').innerHTML=P.map((p,i)=>`<button data-i="${i}" style="${G(i)}"><small lang="ar">${p[0]}</small><b lang="ar"></b><span></span></button>`).join('');
+const cards=[...$('ring').children];
+const press=(id,n)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+function spin(){
+ cards.forEach((c,i)=>{const a=(i-pi)*Math.PI/3,z=Math.cos(a);
+  c.style.setProperty('--x',(-Math.sin(a)).toFixed(3));c.style.setProperty('--d',(1-z).toFixed(3));
+  c.style.zIndex=Math.round(z*10+20);c.setAttribute('aria-pressed',i===pi)});
+}
+function build(){
+ const v=V[vi];press('vch',vi);
+ cards.forEach((c,i)=>{const p=P[i];c.children[1].innerHTML=paint(v,p);c.children[2].textContent=`${p[5]} ${v[3]}${p[4]}`});
+}
+const go=d=>{pi=(pi+d+6)%6;spin()};
+$('vch').onclick=e=>{const b=e.target.closest('button');if(b){vi=+b.dataset.i;build()}};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+let sx=null,moved=false;
+$('ring').onpointerdown=e=>{sx=e.clientX;moved=false};
+addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40){moved=true;go(e.clientX>sx?1:-1)}sx=null});
+addEventListener('pointercancel',()=>sx=null);
+$('ring').onclick=e=>{const b=e.target.closest('button');if(b&&!moved){pi=+b.dataset.i;spin()}moved=false};
+const line=V.map((v,i)=>`<span>${form(v,P[i%6])}</span>`).join('');
+$('mq').firstElementChild.innerHTML=line.repeat(4);
+spin();
+let ti=0;
+function table(){
+ const v=V[ti];press('chips',ti);
+ $('tb').innerHTML=P.map((p,i)=>`<tr style="${G(i)}"><td class="ar" lang="ar">${p[0]}</td><td class="ar sg" lang="ar">${p[2]}${p[2]==='أَ'?'':'ـ'}${p[3].length>1?' … ينَ':''}</td><td class="ar" lang="ar">${paint(v,p)}</td><td>${p[1]} ${v[3]}${p[4]}</td></tr>`).join('');
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;table()}};
+build();table();
+// وقتی صفحهٔ اول دیده نمی‌شود، انیمیشنش می‌ایستد
+const heroIO=new IntersectionObserver(e=>$('top').classList.toggle('off',!e[0].isIntersecting));heroIO.observe($('top'));
+const mqIO=new IntersectionObserver(e=>$('mq').classList.toggle('off',!e[0].isIntersecting));mqIO.observe($('mq'));
+
+/* بازی */
+let gi=1,sel=null,left=6;
+function game(){
+ const v=V[gi];sel=null;left=6;
+ $('gp').innerHTML=shuffle(P).map(p=>`<button data-f="${form(v,p)}">${p[0]}</button>`).join('');
+ $('gv').innerHTML=shuffle(P).map(p=>`<button data-f="${form(v,p)}">${form(v,p)}</button>`).join('');
+ $('gm').innerHTML=ar(`فعل این دور: ${v[0]} (${v[4]})`);
+}
+$('gp').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;sel?.classList.remove('on');sel=b;b.classList.add('on')};
+$('gv').onclick=e=>{
+ const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+ if(!sel){$('gm').textContent='اول یک ضمیر انتخاب کن.';return}
+ if(b.dataset.f===sel.dataset.f){
+  for(const x of[b,sel]){x.classList.remove('on','bad');x.classList.add('done')}
+  sel=null;left--;
+  $('gm').textContent=left?`درست بود. ${fa(left)} جفت مانده.`:'آفرین! هر شش جفت را درست وصل کردی.';
+ }else{
+  b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),600);
+  $('gm').innerHTML=ar(`${b.dataset.f} با ${sel.textContent} نمی‌آید. به حرف اول و آخر فعل دقت کن.`);
+ }
+};
+$('gn').onclick=()=>{gi=(gi+1)%V.length;game()};
+game();
+
+/* نمونه سؤال‌ها */
+const S=[
+['جای خالی را کامل کن','مضارعِ فعلِ داخل پرانتز را متناسب با ضمیر بنویس.',[
+['هُوَ ...... الدَّرْسَ. (كَتَبَ)','يَكْتُبُ'],['أَنْتِ ...... الْبَابَ. (فَتَحَ)','تَفْتَحِينَ'],['نَحْنُ ...... إِلَى الْبَيْتِ. (رَجَعَ)','نَرْجِعُ'],['أَنَا ...... الْمَاءَ. (شَرِبَ)','أَشْرَبُ'],['هِيَ ...... عَلَى الْكُرْسِيِّ. (جَلَسَ)','تَجْلِسُ'],['أَنْتَ ...... فِي الْحَدِيقَةِ. (لَعِبَ)','تَلْعَبُ']]],
+['به فارسی ترجمه کن','به ضمیر دقت کن تا شناسهٔ فعل را درست بنویسی.',[
+['نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ.','ما به مدرسه می‌رویم.'],['هِيَ تَشْرَبُ الْمَاءَ.','او آب می‌نوشد.'],['أَنْتَ تَفْتَحُ الْبَابَ.','تو در را باز می‌کنی.'],['أَنَا أَجْلِسُ عَلَى الْكُرْسِيِّ.','من روی صندلی می‌نشینم.'],['أَنْتِ تَدْرُسِينَ فِي الْبَيْتِ.','تو در خانه درس می‌خوانی.'],['هُوَ يَلْعَبُ فِي الْحَدِيقَةِ.','او در باغ بازی می‌کند.']]],
+['به عربی بنویس','ضمیر و فعل، هر دو را بنویس.',[
+['من می‌نویسم.','أَنَا أَكْتُبُ.'],['ما بازی می‌کنیم.','نَحْنُ نَلْعَبُ.'],['تو (دختر) می‌روی.','أَنْتِ تَذْهَبِينَ.'],['او (مذکر) برمی‌گردد.','هُوَ يَرْجِعُ.'],['او (مؤنث) درس می‌خواند.','هِيَ تَدْرُسُ.'],['تو (پسر) می‌نشینی.','أَنْتَ تَجْلِسُ.']]],
+['غلط را پیدا و اصلاح کن','ضمیر درست است؛ فعل را درست کن.',[
+['أَنَا نَكْتُبُ الدَّرْسَ.','أَنَا أَكْتُبُ الدَّرْسَ. حرف نَـ برای نَحْنُ است.'],['هُوَ تَذْهَبُ إِلَى الْبَيْتِ.','هُوَ يَذْهَبُ إِلَى الْبَيْتِ. فعلِ هُوَ با يَـ شروع می‌شود.'],['أَنْتِ تَشْرَبُ الْمَاءَ.','أَنْتِ تَشْرَبِينَ الْمَاءَ. آخر فعل «ينَ» می‌خواهد.'],['نَحْنُ أَلْعَبُ فِي الْحَدِيقَةِ.','نَحْنُ نَلْعَبُ فِي الْحَدِيقَةِ. حرف أَ برای أَنَا است.'],['هِيَ يَفْتَحُ الْبَابَ.','هِيَ تَفْتَحُ الْبَابَ. حرف يَـ برای هُوَ است.'],['أَنْتَ تَرْجِعِينَ إِلَى الْمَدْرَسَةِ.','أَنْتَ تَرْجِعُ إِلَى الْمَدْرَسَةِ. «ينَ» فقط برای أَنْتِ است.']]],
+['ضمیر مناسب را بنویس','اگر دو ضمیر ممکن است، هر دو را بنویس.',[
+['...... أَذْهَبُ إِلَى الْمَدْرَسَةِ.','أَنَا'],['...... تَكْتُبِينَ الدَّرْسَ.','أَنْتِ'],['...... نَشْرَبُ الْمَاءَ.','نَحْنُ'],['...... يَجْلِسُ عَلَى الْكُرْسِيِّ.','هُوَ'],['...... تَلْعَبُ فِي الْحَدِيقَةِ.','هِيَ یا أَنْتَ'],['...... تَرْجِعِينَ إِلَى الْبَيْتِ.','أَنْتِ']]],
+['فعل را بشناس','زمان فعل، و اگر مضارع است ضمیر و دستهٔ آن را بگو.',[
+['نَدْرُسُ','مضارع، نَحْنُ، متکلم'],['جَلَسَ','ماضی، یعنی «نشست»'],['تَفْتَحِينَ','مضارع، أَنْتِ، مخاطب'],['يَرْجِعُ','مضارع، هُوَ، غایب'],['أَلْعَبُ','مضارع، أَنَا، متکلم'],['شَرِبَ','ماضی، یعنی «نوشید»']]]];
+$('sets').innerHTML=S.map(s=>`<div><h3>${s[0]}</h3><p class="how">${s[1]}</p>${s[2].map(q=>`<details><summary><span>${ar(q[0])}</span></summary><p class="ans">${ar(q[1])}</p></details>`).join('')}</div>`).join('');
+$('all').onclick=e=>{const d=[...document.querySelectorAll('#sets details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);e.target.textContent=o?'بستن همهٔ جواب‌ها':'نمایش همهٔ جواب‌ها'};
+
+/* آزمون: گزینهٔ اول هر سؤال درست است و هنگام نمایش جابه‌جا می‌شود */
+const Q=[
+['کدام فعل، مضارع است؟',['يَذْهَبُ','ذَهَبَ','كَتَبَ','جَلَسَ'],'يَذْهَبُ با حرف مضارعهٔ يَـ شروع شده است. بقیه ماضی هستند.'],
+['فعل مضارع چه زمانی را نشان می‌دهد؟',['حال یا آینده','فقط گذشته','گذشتهٔ دور','هیچ زمانی ندارد'],'مضارع یعنی کاری که الان یا بعداً انجام می‌شود.'],
+['حروف مضارعه کدام‌اند؟',['أ، ن، ي، ت','أ، ب، ت، ث','و، ا، ي، م','ك، ت، ب، ن'],'این چهار حرف در کلمهٔ أَنَيْتُ جمع شده‌اند.'],
+['هُوَ ...... إِلَى الْمَدْرَسَةِ.',['يَذْهَبُ','تَذْهَبُ','أَذْهَبُ','نَذْهَبُ'],'نشانهٔ هُوَ حرف يَـ است.'],
+['أَنْتِ ...... الدَّرْسَ.',['تَكْتُبِينَ','تَكْتُبُ','يَكْتُبُ','أَكْتُبُ'],'فعلِ أَنْتِ با تَـ شروع و به «ينَ» ختم می‌شود.'],
+['معنی نَكْتُبُ چیست؟',['می‌نویسیم','می‌نویسم','می‌نویسی','نوشتیم'],'حرف نَـ نشانهٔ نَحْنُ یعنی «ما» است.'],
+['فعل تَلْعَبُ با کدام دو ضمیر می‌آید؟',['هِيَ و أَنْتَ','أَنَا و نَحْنُ','هُوَ و هِيَ','أَنْتِ و أَنَا'],'شکل فعلِ هِيَ و أَنْتَ یکسان است.'],
+['«من برمی‌گردم» به عربی کدام است؟',['أَنَا أَرْجِعُ','أَنَا نَرْجِعُ','أَنَا يَرْجِعُ','أَنَا تَرْجِعُ'],'فعلِ أَنَا همیشه با أَ شروع می‌شود.'],
+['کدام ضمیر غایب است؟',['هِيَ','أَنْتَ','أَنَا','نَحْنُ'],'هُوَ و هِيَ غایب هستند.'],
+['کدام جمله درست است؟',['نَحْنُ نَفْتَحُ الْبَابَ.','نَحْنُ أَفْتَحُ الْبَابَ.','نَحْنُ تَفْتَحُ الْبَابَ.','نَحْنُ يَفْتَحُ الْبَابَ.'],'فعلِ نَحْنُ با نَـ شروع می‌شود.'],
+['کدام جمله غلط است؟',['أَنَا نَشْرَبُ الْمَاءَ.','هُوَ يَشْرَبُ الْمَاءَ.','هِيَ تَشْرَبُ الْمَاءَ.','أَنْتِ تَشْرَبِينَ الْمَاءَ.'],'درستش أَنَا أَشْرَبُ الْمَاءَ است.'],
+['ترجمهٔ أَنْتَ تَجْلِسُ کدام است؟',['تو می‌نشینی','او می‌نشیند','تو نشستی','ما می‌نشینیم'],'ضمیر أَنْتَ یعنی «تو»، پس فعل را «می‌نشینی» ترجمه می‌کنیم.'],
+['«تو (دختر) درس می‌خوانی» کدام است؟',['أَنْتِ تَدْرُسِينَ','أَنْتَ تَدْرُسُ','هِيَ تَدْرُسُ','أَنَا أَدْرُسُ'],'برای مخاطب مؤنث، أَنْتِ و پایان «ينَ» لازم است.'],
+['...... أَلْعَبُ فِي الْحَدِيقَةِ.',['أَنَا','نَحْنُ','هُوَ','أَنْتَ'],'أَلْعَبُ با أَ شروع شده است، پس ضمیرش أَنَا است.'],
+['ضمیرهای متکلم کدام‌اند؟',['أَنَا و نَحْنُ','هُوَ و هِيَ','أَنْتَ و أَنْتِ','أَنَا و أَنْتَ'],'متکلم یعنی کسی که دربارهٔ خودش حرف می‌زند: من و ما.'],
+['مضارعِ شَرِبَ برای ضمیر هِيَ کدام است؟',['تَشْرَبُ','يَشْرَبُ','تَشْرَبِينَ','نَشْرَبُ'],'نشانهٔ هِيَ فقط تَـ است و «ينَ» نمی‌گیرد.'],
+['از کجا می‌فهمیم تَرْجِعُ برای هِيَ است یا أَنْتَ؟',['از ضمیر جمله','از حرف اول فعل','از حرکت آخر فعل','از ریشهٔ فعل'],'خود فعل در هر دو یکسان است؛ فقط ضمیر تفاوت را نشان می‌دهد.'],
+['مضارعِ ذَهَبَ برای هُوَ، أَنَا و نَحْنُ به ترتیب کدام است؟',['يَذْهَبُ، أَذْهَبُ، نَذْهَبُ','تَذْهَبُ، أَذْهَبُ، نَذْهَبُ','يَذْهَبُ، نَذْهَبُ، أَذْهَبُ','أَذْهَبُ، يَذْهَبُ، نَذْهَبُ'],'هُوَ با يَـ، أَنَا با أَ و نَحْنُ با نَـ می‌آید.'],
+['کدام فعل مخاطب مؤنث است؟',['تَفْتَحِينَ','تَفْتَحُ','نَفْتَحُ','يَفْتَحُ'],'پایان «ينَ» نشانهٔ أَنْتِ است.'],
+['معلم از فاطمه می‌پرسد: مَاذَا تَكْتُبِينَ؟ جواب درست فاطمه کدام است؟',['أَكْتُبُ الدَّرْسَ.','تَكْتُبِينَ الدَّرْسَ.','يَكْتُبُ الدَّرْسَ.','نَكْتُبُ الدَّرْسَ.'],'فاطمه دربارهٔ خودش جواب می‌دهد، پس فعلِ أَنَا لازم است.']];
+const KEY='mozare8-exam';
+const fresh=()=>({n:0,a:[],o:Q.map(()=>shuffle([0,1,2,3]))});
+let st;
+try{const s=JSON.parse(localStorage.getItem(KEY));st=s&&s.o?.length===Q.length&&Array.isArray(s.a)?s:fresh()}catch{st=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const dots=()=>`<div class="dots" aria-hidden="true">${Q.map((_,i)=>`<i class="${st.a[i]===0?'r':st.a[i]>0?'f':i===st.n?'c':''}"></i>`).join('')}</div>`;
+function exam(focus){
+ const c=$('card');save();
+ if(st.n>=Q.length){
+  const s=st.a.filter(x=>x===0).length,w=Q.map((q,i)=>[q,st.a[i]]).filter(x=>x[1]!==0);
+  c.innerHTML=`${dots()}<p class="q">نمرهٔ شما از ۲۰</p><div class="score">${fa(s)}</div><p class="q">${s===20?'عالی! همه را درست جواب دادی.':s>=17?'خیلی خوب! فقط چند نکتهٔ کوچک مانده.':s>=12?'خوب بود. سؤال‌های زیر را یک بار دیگر بخوان.':'جدول صرف را مرور کن و دوباره امتحان بده.'}</p>${w.map(([q,a])=>`<div class="rev">${ar(q[0])}<br>جواب شما: ${ar(q[1][a])}<br><b>جواب درست: ${ar(q[1][0])}</b></div>`).join('')}<p style="margin-top:20px"><button class="btn" id="again">شروع دوبارهٔ آزمون</button></p>`;
+  $('again').onclick=()=>{st=fresh();exam(1)};
+ }else{
+  const q=Q[st.n],a=st.a[st.n],d=a!==undefined;
+  c.innerHTML=`<b>سؤال ${fa(st.n+1)} از ${fa(Q.length)}</b>${dots()}<p class="q" id="qt" tabindex="-1" style="outline:0">${ar(q[0])}</p><div class="opts">${st.o[st.n].map(k=>`<button data-k="${k}" ${d?'disabled':''} class="${d?(k===0?'r':k===a?'f':''):''}">${ar(q[1][k])}</button>`).join('')}</div><div class="under"><p class="fb" role="status" style="flex:1 1 260px">${d?`<b>${a===0?'درست است.':'درست نبود.'}</b> ${ar(q[2])}`:''}</p><button class="btn" id="nx" ${d?'':'disabled'}>${st.n===Q.length-1?'دیدن نمره':'سؤال بعد'}</button></div>`;
+  c.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){st.a[st.n]=+b.dataset.k;exam();$('nx').focus({preventScroll:true})}};
+  $('nx').onclick=()=>{st.n++;exam(1)};
+  if(focus)$('qt').focus({preventScroll:true});
+ }
+}
+exam();
+}
+</script>
+</body>
+</html>
